@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light">
+<title>Набор для запуска бота | Ani Development</title><link href="https://fonts.googleapis.com/css2?family=Prata&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#0f2a43;font:400 19px/1.55 Jost,system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+h1{font:400 clamp(28px,7vw,40px)/1.15 Prata,serif;margin:0 0 12px}h2{font:400 25px/1.25 Prata,serif;margin:44px 0 12px}img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #d5e0df}
+figure{margin:0 0 30px}.btn{display:flex;justify-content:center;align-items:center;width:100%;min-height:58px;margin-top:12px;padding:14px 20px;border:0;border-radius:99px;background:#c9a84c;color:#0f2a43;font:600 19px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:16px;padding:18px}.qr{max-width:320px;margin:0 auto}a:focus-visible,button:focus-visible{outline:3px solid #0f2a43;outline-offset:3px}</style></head><body><main>
+<h1>Павел, набор для запуска бота</h1>
+<p>Пост, три сторис и QR-код. Нажмите «Скачать» под картинкой, потом выложите у себя. Ваш бот: <a href="https://t.me/trip_wire_super_bot?start=cc398ba87465">t.me/trip_wire_super_bot?start=cc398ba87465</a></p>
+<h2>1. Пост</h2>
+<figure><img src="launch/post.jpg" alt="картинку поста" width="1080" height="1350" loading="lazy"><a class="btn" href="launch/post.jpg" download="post.jpg">Скачать: картинку поста</a></figure>
+<div class="text" id="post">Присматриваетесь к недвижимости на Пхукете, но не понимаете, с чего начать?
+
+Мы сделали короткую игру в Telegram и гайд. Пройдите, это несколько минут: https://t.me/trip_wire_super_bot?start=cc398ba87465
+
+Для покупателя наши услуги бесплатны, комиссию платит застройщик.
+
+И приглашаем в инвестиционный тур по Пхукету: встречаем и довозим до отеля в день прилёта, затем показываем объекты. Перелёт и проживание в тур не входят.
+
+Ani Development</div>
+<button class="btn" id="copy" type="button">Скопировать текст</button>
+<h2>2. Три сторис</h2>
+<p>Выкладывайте по одной. Если приложение позволяет, добавьте на сторис ссылку на бота.</p>
+<figure><img src="launch/story1.jpg" alt="сторис 1" width="1080" height="1920" loading="lazy"><a class="btn" href="launch/story1.jpg" download="story1.jpg">Скачать: сторис 1</a></figure><figure><img src="launch/story2.jpg" alt="сторис 2" width="1080" height="1920" loading="lazy"><a class="btn" href="launch/story2.jpg" download="story2.jpg">Скачать: сторис 2</a></figure><figure><img src="launch/story3.jpg" alt="сторис 3 с кодом" width="1080" height="1920" loading="lazy"><a class="btn" href="launch/story3.jpg" download="story3.jpg">Скачать: сторис 3 с кодом</a></figure>
+<button class="btn" id="copyLink" type="button">Скопировать ссылку на бота</button>
+<h2>3. QR-код</h2>
+<p>Для визитки или распечатки в офисе.</p>
+<figure class="qr"><img src="launch/qr-bot.png" alt="QR-код на бота" width="600" height="600"><a class="btn" href="launch/qr-bot.png" download="qr-bot.png">Скачать QR-код</a></figure>
+</main><script>
+function copy(b,t){var o=b.textContent;function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent=o},1500)}function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
+document.getElementById('copy').onclick=function(){copy(this,document.getElementById('post').textContent)};
+document.getElementById('copyLink').onclick=function(){copy(this,"https://t.me/trip_wire_super_bot?start=cc398ba87465")};
+</script></body></html>
