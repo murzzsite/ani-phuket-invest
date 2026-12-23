@@ -1,0 +1,36 @@
+{
+  "siteName": "Ani Development",
+  "siteUrl": "https://murzzsite.github.io/ani-phuket-invest",
+  "lang": "ru",
+  "repo": "murzzsite/ani-phuket-invest",
+  "ref": "",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи от Ani Development",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Ani Development",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Обсудить ваш запрос",
+  "ctaText": "Оставьте контакт и опишите задачу.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "#contact",
+  "disclaimer": "",
+  "telegramNotify": false,
+  "cadenceDays": 3,
+  "homeLatest": 3,
+  "staticPages": [
+    "/"
+  ],
+  "indexNowKey": "d16cb5d1963153e12fc23ec7d1878665",
+  "previewSecret": "651c21de7a3fce1f",
+  "theme": {
+    "accent": "var(--mk-accent)",
+    "surface": "var(--mk-surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--muted)",
+    "accent-soft": "color-mix(in srgb, var(--mk-accent) 10%, #ffffff)"
+  }
+}

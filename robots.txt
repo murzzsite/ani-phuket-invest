@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ani-phuket-invest/blog/preview/
+
+Sitemap: https://murzzsite.github.io/ani-phuket-invest/sitemap.xml
