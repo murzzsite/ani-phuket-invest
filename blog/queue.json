@@ -1,22 +1,19 @@
 {
   "site": "https://murzzsite.github.io/ani-phuket-invest",
   "updated": "2026-12-28",
-  "awaiting": [
-    {
-      "slug": "sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete",
-      "path": "articles/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete.md",
-      "title": "Как сравнить состав затрат по двум объектам на Пхукете",
-      "description": "Одинаковая заявленная цена двух объектов может включать разные позиции. Запишите полный перечень затрат и недостающих сведений для каждого объекта, затем уточните их у консультанта.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://murzzsite.github.io/ani-phuket-invest/blog/preview/7b6b67d3ac1b/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [],
   "published": [
     {
       "slug": "kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete",
       "title": "Как подготовиться к просмотру недвижимости на Пхукете",
       "url": "https://murzzsite.github.io/ani-phuket-invest/blog/kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete/",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete",
+      "title": "Как сравнить состав затрат по двум объектам на Пхукете",
+      "url": "https://murzzsite.github.io/ani-phuket-invest/blog/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete/",
       "date": "2026-12-28"
     }
   ]
