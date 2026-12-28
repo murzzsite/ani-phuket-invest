@@ -16,7 +16,7 @@
   "ctaTitle": "Обсудить ваш запрос",
   "ctaText": "Оставьте контакт и опишите задачу.",
   "ctaButton": "Оставить заявку",
-  "ctaUrl": "#contact",
+  "ctaUrl": "/#contact",
   "disclaimer": "",
   "telegramNotify": false,
   "cadenceDays": 3,

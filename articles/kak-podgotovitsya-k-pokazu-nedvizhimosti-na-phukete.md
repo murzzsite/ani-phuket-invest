@@ -5,7 +5,8 @@ slug: kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete
 h1: "Как подготовиться к просмотру недвижимости на Пхукете"
 category: "Подбор недвижимости"
 author: "Ani Development"
-status: draft
+status: published
+date: 2026-12-28
 notified: false
 ---
 

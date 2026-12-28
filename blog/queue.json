@@ -1,15 +1,7 @@
 {
   "site": "https://murzzsite.github.io/ani-phuket-invest",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [
-    {
-      "slug": "kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete",
-      "path": "articles/kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete.md",
-      "title": "Как подготовиться к просмотру недвижимости на Пхукете",
-      "description": "Перед показом виллы или квартиры полезно записать цель покупки, бюджет и вопросы к объекту. Это позволяет сравнивать варианты по одинаковым признакам.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://murzzsite.github.io/ani-phuket-invest/blog/preview/bef2bc129cc8/kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete/"
-    },
     {
       "slug": "sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete",
       "path": "articles/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete.md",
@@ -20,5 +12,12 @@
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete",
+      "title": "Как подготовиться к просмотру недвижимости на Пхукете",
+      "url": "https://murzzsite.github.io/ani-phuket-invest/blog/kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete/",
+      "date": "2026-12-28"
+    }
+  ]
 }
