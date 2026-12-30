@@ -1,7 +1,16 @@
 {
   "site": "https://murzzsite.github.io/ani-phuket-invest",
   "updated": "2026-12-30",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "videopokaz-kvartiry-na-phukete",
+      "path": "articles/videopokaz-kvartiry-na-phukete.md",
+      "title": "Как посмотреть квартиру на Пхукете по видео и решить, стоит ли ехать на показ",
+      "description": "План видеопоказа квартиры на Пхукете от входа в дом до вида из окна. Что попросить снять, как отличить шоурум и что оставить для личного осмотра.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://murzzsite.github.io/ani-phuket-invest/blog/preview/1e54ce4922dc/videopokaz-kvartiry-na-phukete/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
