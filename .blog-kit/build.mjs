@@ -139,7 +139,29 @@ function loadChrome() {
 loadChrome();
 const theme = CFG.theme || {};
 
+// Use each published article’s cover unless the author supplied a separate image.
+const LINK_COVERS = {
+  "/blog/": [
+    "share-4eab992b2508.png",
+    "Квартиры и виллы на Пхукете"
+  ],
+  "/blog/kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete/": [
+    "share-c49c54c9ed88.png",
+    "Как подготовиться к просмотру недвижимости на Пхукете"
+  ],
+  "/blog/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete/": [
+    "share-d999bc489e2e.png",
+    "Как сравнить состав затрат по двум объектам на Пхукете"
+  ],
+  "/blog/sravnit-planirovki-kondo-na-phukete/": [
+    "share-2f840c4be77b.png",
+    "Как сравнить планировки двух кондо на Пхукете"
+  ]
+};
 function page({ title, description, canonical, robots, ogImage, ogType = 'website', body, jsonld = [], bodyClass = '' }) {
+  const previewOnly = (robots || "").includes("noindex");
+  const cover = !ogImage && !previewOnly && canonical && canonical.startsWith(SITE + "/blog/")
+    ? (LINK_COVERS[canonical.slice(SITE.length)] || LINK_COVERS["/blog/"]) : null;
   return `<!DOCTYPE html>
 <html lang="${CFG.lang || 'ru'}">
 <head>
@@ -154,7 +176,10 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ru_RU">
-${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
+${ogImage ? `<meta property="og:image" content="${ogImage}">` : cover ? `<meta property="og:image" content="${SITE}/images/blog-covers/${cover[0]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(cover[1])}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
