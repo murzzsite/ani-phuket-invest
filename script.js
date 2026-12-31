@@ -80,11 +80,73 @@ function withChecklistSource(lead) {
 
   /* ---------- форма ---------- */
   const form = $('leadForm'), note = $('formNote');
+  // No form values in links or storage. The visitor edits and copies the message locally.
+  const direct = form.querySelector('#direct31');
+  const intro = direct.querySelector('span');
+  const introText = intro.textContent;
+  const firstContact = direct.querySelector('a');
+  const startUrl = firstContact.getAttribute('href');
+  const deliveryNote = document.getElementById('formNote');
+  function clearDraft() {
+    const draft = direct.querySelector('.contact-draft');
+    if (!draft) return;
+    draft.remove();
+    firstContact.setAttribute('href', startUrl);
+    intro.textContent = introText;
+    deliveryNote.textContent = '';
+  }
+  form.addEventListener('input', e => {
+    if (!direct.contains(e.target)) clearDraft();
+  });
+  form.addEventListener('reset', clearDraft);
+  function showDraft() {
+    const fields = Object.fromEntries(new FormData(form));
+    const box = document.createElement('div');
+    box.className = 'contact-draft';
+    const editor = document.createElement('textarea');
+    editor.setAttribute('aria-label', 'Текст для отправки в WhatsApp');
+    editor.autocomplete = 'off';
+    editor.rows = 5;
+    editor.value = [
+      'Здравствуйте! Меня зовут ' + fields.name.trim() + '.',
+      'Хочу обсудить инвестиционный тур по Пхукету.',
+      fields.city.trim() && 'Город вылета: ' + fields.city.trim(),
+      'Бюджет: ' + fields.budget,
+      'Цель покупки: ' + fields.goal,
+      'Для связи со мной: ' + fields.phone.trim()
+    ].filter(Boolean).join('\n');
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Скопировать текст';
+    const result = document.createElement('div');
+    result.setAttribute('role','status');
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editor.value);
+        result.textContent = 'Скопировано. Откройте WhatsApp, вставьте текст и отправьте его.';
+      } catch {
+        editor.focus();
+        editor.select();
+        result.textContent = 'Текст выделен. Выберите «Копировать» и вставьте его в WhatsApp.';
+      }
+    });
+    editor.addEventListener('input', () => { result.textContent = ''; });
+    box.append(editor, copy, result);
+    firstContact.setAttribute('href', startUrl.split('?')[0]);
+    intro.textContent = 'Скопируйте сообщение для WhatsApp. Бюджет и цель поездки можно уточнить здесь.';
+    intro.after(box);
+    deliveryNote.textContent = 'Не удалось подтвердить отправку. Можно написать в WhatsApp.';
+    if (form.contains(document.activeElement) || document.activeElement === document.body) {
+      direct.scrollIntoView({block:'nearest'});
+    }
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     {
       const fields = e.currentTarget.elements;
       if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
+      clearDraft();
       const feedback = document.getElementById('formNote');
       const contactField = fields.phone;
       const value = contactField.value.trim();
@@ -114,18 +176,22 @@ function withChecklistSource(lead) {
     delete payload.consent;
     payload.page = 'Пхукет, инвестиционный тур';
     btn.disabled = true; label.textContent = 'Отправляем…'; note.textContent = '';
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
+      const r = await fetch(LEAD_ENDPOINT, { signal: ctrl.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
+      const receipt = await r.json();
+      if (receipt.ok !== true) throw new Error('Unconfirmed delivery');
       label.textContent = 'Заявка отправлена';
       note.textContent = 'Спасибо! Ответим в течение 15 минут в рабочее время и согласуем маршрут тура.';
       form.reset(); $('pFrom').textContent = 'Ваш город'; $('pWho').textContent = 'Ваше имя'; $('pBud').textContent = budgetSelect.value;
-    } catch (err) {
-      console.error(err);
-      label.textContent = 'Ошибка, попробуйте ещё раз';
-      note.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз через минуту или напишите в WhatsApp.';
+    } catch {
+      showDraft();
     } finally {
-      setTimeout(() => { label.textContent = orig; btn.disabled = false; }, 3500);
+      clearTimeout(timer);
+      const release = () => { label.textContent = orig; btn.disabled = false; };
+      if (direct.querySelector('.contact-draft')) release();
+      else setTimeout(release, 3500);
     }
   });
 
