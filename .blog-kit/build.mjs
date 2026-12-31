@@ -122,7 +122,7 @@ function md(src) {
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---------- site chrome (из index.html) ----------
-let indexHtml, headerHtml, footerHtml, metrika, hitScript, headLinks, themeColor, hasScript;
+let indexHtml, headerHtml, footerHtml, metrika, hitScript, headLinks, themeColor;
 const rewrite = html => html.replace(/(\s(?:href|src))="([^"]*)"/g, (_, a, u) => `${a}="${/^(https?:|\/\/|mailto:|tel:|data:|javascript:)/i.test(u) ? u : u.startsWith('#') ? BASE + '/' + u : fixUrl(u)}"`);
 function loadChrome() {
   indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -132,9 +132,8 @@ function loadChrome() {
   metrika = (indexHtml.match(/<!--\s*Yandex\.Metrika counter\s*-->[\s\S]*?<!--\s*\/Yandex\.Metrika counter\s*-->/i) || [''])[0];
   hitScript = (indexHtml.match(/<script>\(function\(\)\{try\{var u="https:\/\/lead-relay[^"]*\/hit"[\s\S]*?<\/script>/) || [''])[0];
   headLinks = (indexHtml.match(/<head>([\s\S]*?)<\/head>/i)?.[1].match(/<link[^>]+>/gi) || [])
-    .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).join('\n');
+    .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).filter(t => !t.includes('/blog/blog.css')).join('\n');
   themeColor = (indexHtml.match(/<meta name="theme-color"[^>]*>/i) || [''])[0];
-  hasScript = /<script[^>]+src="script\.js(\?[^"]*)?"/.test(indexHtml);
 }
 loadChrome();
 const theme = CFG.theme || {};
@@ -192,7 +191,14 @@ ${headerHtml}
 ${body}
 </main>
 ${footerHtml}
-${hasScript ? `<script src="${BASE}/script.js" defer></script>` : ''}
+<script data-blog-nav>
+(() => {
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', update, {passive: true});
+  update();
+})();
+</script>
 ${metrika}
 ${hitScript}
 </body>

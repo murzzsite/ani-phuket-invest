@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="/ani-phuket-invest/motion.css">
 <link rel="stylesheet" href="/ani-phuket-invest/styles.css">
 <link rel="stylesheet" href="/ani-phuket-invest/blog/blog.css">
-<link rel="stylesheet" href="/ani-phuket-invest/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как сравнить состав затрат по двум объектам на Пхукете","description":"Одинаковая заявленная цена двух объектов может включать разные позиции. Запишите полный перечень затрат и недостающих сведений для каждого объекта, затем уточните их у консультанта.","inLanguage":"ru","datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":"https://murzzsite.github.io/ani-phuket-invest/blog/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete/","author":{"@type":"Organization","name":"Ani Development"},"publisher":{"@type":"Organization","name":"Ani Development","url":"https://murzzsite.github.io/ani-phuket-invest/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://murzzsite.github.io/ani-phuket-invest/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://murzzsite.github.io/ani-phuket-invest/blog/"},{"@type":"ListItem","position":3,"name":"Как сравнить состав затрат по двум объектам на Пхукете","item":"https://murzzsite.github.io/ani-phuket-invest/blog/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete/"}]}</script>
 </head>
@@ -98,7 +97,14 @@
 </article></div></section>
 </main>
 <footer>Алексей М., кондо в Patong, инвестиция 2025</footer>
-<script src="/ani-phuket-invest/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', update, {passive: true});
+  update();
+})();
+</script>
 
 
 </body>

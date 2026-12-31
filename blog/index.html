@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="/ani-phuket-invest/motion.css">
 <link rel="stylesheet" href="/ani-phuket-invest/styles.css">
 <link rel="stylesheet" href="/ani-phuket-invest/blog/blog.css">
-<link rel="stylesheet" href="/ani-phuket-invest/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Блог — Ani Development","url":"https://murzzsite.github.io/ani-phuket-invest/blog/","blogPost":[{"@type":"BlogPosting","headline":"Как подготовиться к просмотру недвижимости на Пхукете","url":"https://murzzsite.github.io/ani-phuket-invest/blog/kak-podgotovitsya-k-pokazu-nedvizhimosti-na-phukete/","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"Как сравнить состав затрат по двум объектам на Пхукете","url":"https://murzzsite.github.io/ani-phuket-invest/blog/sostav-zatrat-pri-pokupke-nedvizhimosti-na-phukete/","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"Как сравнить планировки двух кондо на Пхукете","url":"https://murzzsite.github.io/ani-phuket-invest/blog/sravnit-planirovki-kondo-na-phukete/","datePublished":"2026-12-28"}]}</script>
 </head>
 <body class="b-page">
@@ -77,7 +76,14 @@
 </section>
 </main>
 <footer>Алексей М., кондо в Patong, инвестиция 2025</footer>
-<script src="/ani-phuket-invest/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', update, {passive: true});
+  update();
+})();
+</script>
 
 
 </body>

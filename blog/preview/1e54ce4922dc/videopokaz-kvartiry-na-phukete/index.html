@@ -22,7 +22,6 @@
 <link rel="stylesheet" href="/ani-phuket-invest/motion.css">
 <link rel="stylesheet" href="/ani-phuket-invest/styles.css">
 <link rel="stylesheet" href="/ani-phuket-invest/blog/blog.css">
-<link rel="stylesheet" href="/ani-phuket-invest/blog/blog.css">
 
 </head>
 <body class="b-page">
@@ -88,7 +87,14 @@
 
 </main>
 <footer>Алексей М., кондо в Patong, инвестиция 2025</footer>
-<script src="/ani-phuket-invest/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', update, {passive: true});
+  update();
+})();
+</script>
 
 
 </body>
